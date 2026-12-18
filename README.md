@@ -343,6 +343,8 @@ DATABASE_URL=postgres://wealth:<same-password>@wealth-db:5432/wealth_base
 DJANGO_SECRET_KEY=<generate-secret-key>
 DJANGO_DEBUG=False
 DJANGO_ALLOWED_HOSTS=wealth.example.com,localhost
+# Hard-to-guess admin path starting with admin (e.g. admin-<random>/), or empty to turn it off
+DJANGO_ADMIN_URL=
 
 # CORS
 CORS_ALLOWED_ORIGINS=https://wealth.example.com

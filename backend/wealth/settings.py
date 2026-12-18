@@ -17,9 +17,19 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'django-insecure-dev-key-change-in-production')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv('DJANGO_DEBUG', 'True').lower() == 'true'
+# Off unless DJANGO_DEBUG=True is set, so a missing or incomplete .env never exposes debug pages.
+DEBUG = os.getenv('DJANGO_DEBUG', 'False').lower() == 'true'
 
 ALLOWED_HOSTS = os.getenv('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+
+# Path of the Django admin. Set a hard-to-guess DJANGO_ADMIN_URL in production so scanners
+# probing /admin/ find nothing, or an empty value to turn the admin off; the app itself does not
+# need it. The path must start with admin when the bundled Traefik/nginx setup routes only /admin*
+# to the backend.
+ADMIN_URL = os.getenv('DJANGO_ADMIN_URL', 'admin/')
+
+# Behind HTTPS in production, so the admin's session and CSRF cookies are never sent without TLS.
+SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = os.getenv('DJANGO_SECURE_COOKIES', str(not DEBUG)).lower() == 'true'
 
 # Application definition
 
